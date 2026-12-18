@@ -12,24 +12,49 @@
 
     <header class="masthead">
       <div class="masthead__inner">
-        <nav class="masthead__menu">
+        <nav class="masthead__menu" aria-label="Page sections">
           <a class="masthead-nav" href="#publication">Publications</a>
           <a class="masthead-nav" href="#experience">Experience</a>
-          <a class="masthead-nav" href="#Talk">Talks</a>
-          <a class="masthead-nav" href="#teaching">Teaching</a>
-          <a class="masthead-nav" href="#volunteering">Volunteering</a>
+          <button class="masthead__toggle" type="button" aria-expanded="false" aria-controls="more-sections" hidden>More</button>
+          <div id="more-sections">
+            <a class="masthead-nav" href="#Talk">Talks</a>
+            <a class="masthead-nav" href="#teaching">Teaching</a>
+            <a class="masthead-nav" href="#volunteering">Volunteering</a>
+          </div>
         </nav>
       </div>
     </header>
+    <script>
+      const menu = document.querySelector('.masthead__menu');
+      const toggle = menu.querySelector('button');
+      const closeMenu = () => toggle.setAttribute('aria-expanded', 'false');
+
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      document.addEventListener('click', event => {
+        if (!toggle.contains(event.target)) closeMenu();
+      });
+      menu.addEventListener('focusout', event => {
+        if (!menu.contains(event.relatedTarget)) closeMenu();
+      });
+      menu.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          closeMenu();
+          toggle.focus();
+        }
+      });
+    </script>
 
     <div class="page-wrapper">
 
       <aside class="sidebar">
-        <img src="images/selfie.jpg" class="author__avatar" alt="Eric Ding">
-        <h3 class="author__name">Eric Ding &nbsp;丁鼎</h3>
+        <img src="images/selfie-480.jpg" class="author__avatar" alt="Eric Ding">
+        <h1 class="author__name">Eric Ding &nbsp;丁鼎</h1>
         <p class="author__title">CS PhD Student<br>Cornell University</p>
         <p class="author__email">ericding (at) cs.cornell.edu</p>
-        <nav class="author__links">
+        <nav class="author__links" aria-label="Profile links">
           <a href="file/CV/Ding_CV.pdf">CV</a>
           <a href="https://github.com/EricDinging">GitHub</a>
           <a href="https://www.linkedin.com/in/ding-ding-674589248/">LinkedIn</a>
@@ -46,7 +71,7 @@
           I received my B.S.E in <a href="https://cse.engin.umich.edu/" class="para">Computer Science</a> from the <a href="https://umich.edu/" class="para">University of Michigan</a> with Summa Cum Laude, and B.S.E in <a href="https://www.ji.sjtu.edu.cn/academics/undergraduate-program/degrees-programs/electrical-and-computer-engineering/" class="para">Electrical and Computer Engineering</a> from <a href="https://en.sjtu.edu.cn/" class="para">Shanghai Jiao Tong University</a> with honors. I had the fortune to work with <a href="https://www.mosharaf.com/" class="para">Prof. Mosharaf Chowdhury</a> at Michigan.
         </p>
 
-        <p style="font-size: 13px; color: #bbb; margin-top: 6px;"><i>Last updated: 12-14-2026</i></p>
+        <p class="last-updated"><i>Last updated: 12-14-2026</i></p>
 
         <h2 id="publication">Publications</h2>
 
@@ -123,6 +148,7 @@
         
 
         <h2 id="Talk">Talks</h2>
+        <P>Photonic Rail-Optimized Fabric in ML Datacenters for Efficient LLM Training, ACE Liaison Meeting, Dec. 2026</P>
         <p>Photonic Rail-Optimized Fabric in ML Datacenters, Cornell System Seminar, Oct. 2026</p>
         <p>Designing Photonic Rail-Optimized Fabrics for Efficient LLM Training Using Chakra and ASTRA-sim, MLCommons Chakra Working Group, Sep. 2026</p>
         <p>Optical Networks for AI Workloads, NVIDIA Research, July 2026</p>
@@ -144,7 +170,7 @@
         <p>Lunch and Learn Czar, Cornell University, Feb. 2025 &ndash; May. 2025</p>
         <p><a href="https://sites.google.com/umich.edu/renewcs/meet-the-mentors/eric-ding" class="para">EECS 280 Peer Tutor</a>, University of Michigan, Feb. 2024 &ndash; May. 2024</p>
 
-        <p style="margin-top: 40px; font-size: 13px;">
+        <p class="back-to-top">
           <a href="#top" class="para">Back to top</a>
         </p>
 

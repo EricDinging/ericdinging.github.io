@@ -1,24 +1,22 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" id="top">
 	<head>
 	    <meta charset="utf-8" />
 	    <meta name="author" content="Eric Ding">
 	    <meta name="description" content="It's Ding Ding's personal projects" />
-	    <meta name="viewport" content="width=device-width">
-	    <link href="styles/style-common.css" rel="stylesheet" />
-	    <script src="scripts/common.js" defer></script>
-	    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet" />
+	    <meta name="viewport" content="width=device-width, initial-scale=1">
+	    <link href="styles/style.css" rel="stylesheet" />
 	    <title>My projects</title>
 	</head>
-	<body>
-		<label for="theme">Select theme: </label>
-		<select id="theme">
-			<option value="black">Black</option>
-			<option value="white">White</option>
-		</select>
-
+	<body class="projects">
 		<header>
-	      <h1>My Projects</h1>
+			<h1>My Projects</h1>
+			<label>Theme
+				<select id="theme">
+					<option value="white">White</option>
+					<option value="black">Black</option>
+				</select>
+			</label>
 	    </header>
 	    <main>
 			<div class="flex-text">
@@ -31,7 +29,7 @@
 				<p><a class="para" href="file/EECS470_Report.pdf"> [doc] </a><a class="para" href="https://github.com/EricDinging/out-of-order-processor"> [code] </a></p>
 			  </div>
 			  <div class="flex-image">
-				<img src="images/cpu.png" alt="Out-of-order CPU" style="width:50%;"/>
+				<img src="images/cpu.png" alt="Out-of-order CPU" width="1739" height="1201" />
 			  </div>
 			<div class="flex-text">
 				<p>
@@ -40,7 +38,7 @@
 				<p><a class="para" href="https://arxiv.org/pdf/2510.19617"> [doc] </a><a class="para" href="https://github.com/EricDinging/Propius"> [code] </a></p>
 			  </div>
 			  <div class="flex-image">
-				<img src="images/propius.png" alt="Propius" style="width:50%;"/>
+				<img src="images/propius.png" alt="Propius" width="723" height="519" loading="lazy" />
 			  </div>
 			<div class="flex-text">
 				<p>
@@ -49,7 +47,7 @@
 				<p><a href=https://arxiv.org/abs/2312.08298 class="para">[arXiv:2312.08298]</a></p>
 			  </div>
 			  <div class="flex-image">
-				<img src="images/venn.png" alt="Venn" style="width:50%;"/>
+				<img src="images/venn.png" alt="Venn" width="395" height="387" loading="lazy" />
 			  </div>
 
 			<div class="flex-text">
@@ -59,20 +57,21 @@
 				<p><a href=https://pubs.acs.org/doi/10.1021/acssensors.3c01936 class="para">[paper]</a></p>
 			  </div>
 			  <div class="flex-image">
-				<img src="images/wasp.png" alt="WASP" style="width:50%; "/>
+				<img src="images/wasp.png" alt="WASP" width="579" height="510" loading="lazy" />
 			  </div>
 
 	    	<h2>Light Strider, July 2021</h2>
 	    	<p>
 	    		This is a team project, a web game written in ELM. You are going to direct light beams through obstacles, using mirrors and light splitters. This game uses randomness and graph algorithms extensively. Try it. It's fun!
 			</p>
+	        <p>
 	          <a href="https://tic-top.github.io/light_strider/"> Light Strider </a>
 	        </p>
 	        <p>
 	        	<a href="https://github.com/tic-top/light_strider"> Project repo </a>
         	</p>
 
-			<img src="images/light_strider.png" alt="Light Strider" />
+			<img src="images/light_strider.jpg" alt="Light Strider" width="1065" height="813" loading="lazy" />
 
 	        <h2>China May Day Mathematical Contest in Modeling Project, May 2022</h2>
 	        <p>
@@ -92,7 +91,7 @@
 					<p>
 						<a href="https://github.com/EricDinging/EECS373-DASA"> Project repo </a>
 					</p>
-					<img src="images/robot.jpg" alt="Tennis Ball Collector" />
+					<img src="images/robot.jpg" alt="Tennis Ball Collector" width="3024" height="4032" loading="lazy" />
 					
 				</dd>
 
