@@ -225,38 +225,49 @@ p {
 
 /* ── Work experience ──────────────────────── */
 .experience-item {
-  margin: 22px 0 2px;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  grid-template-areas:
+    "logo title date"
+    "logo org   org";
+  align-items: baseline;
+  column-gap: 16px;
+  margin-top: 26px;
 }
 
-.experience-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px;
+.experience-logo {
+  grid-area: logo;
+  place-self: center;
+  height: auto;
 }
 
 .experience-title {
+  grid-area: title;
   font-size: 15px;
   font-weight: 600;
   color: #222;
 }
 
 .experience-date {
+  grid-area: date;
+  justify-self: end;
   font-size: 13px;
   color: var(--text-light);
 }
 
 .experience-org {
+  grid-area: org;
   font-size: 14.5px;
   color: #777;
   font-style: italic;
-  margin: 3px 0 5px;
+  margin: 3px 0 0;
+  text-wrap: balance;
   line-height: 1.5;
   width: 100%;
 }
 
 .experience-desc {
+  grid-column: 2 / -1;
   font-size: 15px;
   color: var(--text);
   line-height: 1.65;
@@ -476,7 +487,16 @@ footer p {
     margin-top: 12px;
   }
 
-  .experience-header { flex-direction: column; }
+  .experience-item {
+    grid-template-columns: 40px 1fr;
+    grid-template-areas:
+      "logo title"
+      "logo date"
+      ".    org";
+    column-gap: 12px;
+  }
+
+  .experience-date { justify-self: start; margin-top: 4px; }
 }
 
 /* ── Misc ─────────────────────────────────── */
